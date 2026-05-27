@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import { Filter, Download, ArrowUpRight, Calendar, DollarSign, TrendingUp } from 'lucide-react';
 import {
     getPlatformAnalytics,
@@ -25,11 +25,9 @@ const FinancePage = () => {
         { month: 'Mar', bookings: 568, amount: '$71,200', width: '95%' },
     ];
 
-    useEffect(() => {
-        fetchFinanceData();
-    }, [timeFilter]);
 
-    const fetchFinanceData = async () => {
+
+    const fetchFinanceData = useCallback(async () => {
         try {
             setLoading(true);
 
@@ -47,7 +45,11 @@ const FinancePage = () => {
         } finally {
             setLoading(false);
         }
-    };
+    }, [timeFilter]);
+
+    useEffect(() => {
+        fetchFinanceData();
+    }, [fetchFinanceData]);
 
     if (loading) return <div className="p-20 text-center">Loading Finance Data...</div>;
 
@@ -140,7 +142,7 @@ const FinancePage = () => {
                                 analytics?.total_subscription_revenue || 0
                             )
                         }
-                        
+
                     </h2>
                     <p className="text-[#64748b] text-[14px]">After fees</p>
                 </div>

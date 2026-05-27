@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Check, X, Clock, MapPin, Tag, User, DollarSign, Building2 } from 'lucide-react';
+import { Check, X, Clock, MapPin, Tag, User, Building2 } from 'lucide-react';
 import {
     getServicesByStatus,
     approveService,

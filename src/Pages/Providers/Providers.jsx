@@ -1,5 +1,5 @@
 import React from 'react';
-import { Bookmark, Star, MapPin, ArrowRight, Store } from 'lucide-react';
+import { ArrowRight, Store } from 'lucide-react';
 import { Link } from 'react-router-dom';
 
 const Providers = () => {
