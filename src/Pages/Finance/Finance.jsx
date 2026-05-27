@@ -8,15 +8,16 @@ import {
     parseAmount,
     formatCurrency,
 } from "../../utils/money";
-const FinancePage = () => {
-    const [analytics, setAnalytics] = useState(null);
-    const [payments, setPayments] = useState([]);
-    const [loading, setLoading] = useState(false);
-    const filterMap = {
+const filterMap = {
         Today: "today",
         "This Month": "this_month",
         "This Year": "this_year",
     };
+const FinancePage = () => {
+    const [analytics, setAnalytics] = useState(null);
+    const [payments, setPayments] = useState([]);
+    const [loading, setLoading] = useState(false);
+    
     const [timeFilter, setTimeFilter] = useState('This Month');
     const [activeSubTab, setActiveSubTab] = useState('trend');
     const revenueData = [
